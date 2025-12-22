@@ -28,7 +28,18 @@ const getAllowedOrigins = () => {
     .map((o) => o.trim())
     .filter(Boolean);
 
-  const defaults = ['http://localhost:5173'];
+  // Allow common Vite dev server ports
+  const defaults = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:5175',
+    'http://localhost:5176',
+    'http://localhost:5177',
+    'http://localhost:5178',
+    'http://localhost:5179',
+    'http://localhost:3000',
+    'http://localhost:3001',
+  ];
 
   // De-dupe
   return Array.from(new Set([...defaults, ...envOrigins]));
