@@ -7,7 +7,7 @@ export const createCaseSchema = z.object({
   title: z.string().min(1).max(200),
   caseNumber: z.string().max(100).optional(),
   clientId: z.string().min(1).optional(),
-  clientName: z.string().max(200).optional(), // Add clientName field
+  clientName: z.string().max(200).optional(),
   status: z.enum(['active', 'closed', 'pending']).default('active'),
   priority: z.enum(['low', 'medium', 'high']).default('medium'),
   description: z.string().max(5000).optional(),
@@ -20,7 +20,7 @@ export const updateCaseSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   caseNumber: z.string().max(100).optional(),
   clientId: z.string().min(1).optional(),
-  clientName: z.string().max(200).optional(), // Add clientName field
+  clientName: z.string().max(200).optional(),
   status: z.enum(['active', 'closed', 'pending']).optional(),
   priority: z.enum(['low', 'medium', 'high']).optional(),
   description: z.string().max(5000).optional(),

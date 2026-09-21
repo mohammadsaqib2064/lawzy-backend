@@ -1,9 +1,5 @@
 import { auth } from '../config/firebase.js';
 
-/**
- * Middleware to verify Firebase ID token
- * Attaches decoded user to req.user
- */
 export const verifyToken = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
@@ -26,10 +22,8 @@ export const verifyToken = async (req, res, next) => {
       });
     }
 
-    // Verify the token
     const decodedToken = await auth.verifyIdToken(token);
 
-    // Attach user info to request
     req.user = {
       uid: decodedToken.uid,
       email: decodedToken.email,
@@ -38,7 +32,7 @@ export const verifyToken = async (req, res, next) => {
 
     next();
   } catch (error) {
-    console.error('Token verification error:', error);
+    console.error('Token verification error:', error.code || error.message);
 
     if (error.code === 'auth/id-token-expired') {
       return res.status(401).json({

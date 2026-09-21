@@ -72,7 +72,7 @@ export const createOrUpdateUserProfile = async (userId, userData) => {
         totalClients: 0,
         totalDocuments: 0,
         totalReminders: 0,
-        totalTemplates: 0,  // Add this
+        totalTemplates: 0,
       };
     }
 
@@ -235,7 +235,7 @@ export const updateUserStats = async (userId, statType, increment = 1) => {
       throw new Error('User not found');
     }
 
-    const validStatTypes = ['totalCases', 'totalClients', 'totalDocuments', 'totalReminders', 'totalTemplates']; // Add 'totalTemplates'
+    const validStatTypes = ['totalCases', 'totalClients', 'totalDocuments', 'totalReminders', 'totalTemplates'];
     if (!validStatTypes.includes(statType)) {
       throw new Error(`Invalid stat type: ${statType}`);
     }
@@ -246,7 +246,7 @@ export const updateUserStats = async (userId, statType, increment = 1) => {
       totalClients: 0,
       totalDocuments: 0,
       totalReminders: 0,
-      totalTemplates: 0,  // Add this
+      totalTemplates: 0,
     };
 
     // Calculate new value (ensure it doesn't go below 0)

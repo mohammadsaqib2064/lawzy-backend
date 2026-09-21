@@ -1,13 +1,7 @@
-/**
- * Middleware to validate request body using Zod schema
- * @param {z.ZodSchema} schema - Zod validation schema
- */
 export const validate = (schema) => {
   return (req, res, next) => {
     try {
-      // Validate request body
       const validated = schema.parse(req.body);
-      // Replace req.body with validated data
       req.body = validated;
       next();
     } catch (error) {
@@ -34,10 +28,6 @@ export const validate = (schema) => {
   };
 };
 
-/**
- * Middleware to validate request params
- * @param {z.ZodSchema} schema - Zod validation schema
- */
 export const validateParams = (schema) => {
   return (req, res, next) => {
     try {
@@ -68,10 +58,6 @@ export const validateParams = (schema) => {
   };
 };
 
-/**
- * Middleware to validate query parameters
- * @param {z.ZodSchema} schema - Zod validation schema
- */
 export const validateQuery = (schema) => {
   return (req, res, next) => {
     try {

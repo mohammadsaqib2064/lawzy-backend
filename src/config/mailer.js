@@ -5,15 +5,13 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 let emailService = null;
-const emailProvider = process.env.EMAIL_PROVIDER || 'resend'; 
+const emailProvider = process.env.EMAIL_PROVIDER || 'resend';
 
-// Initialize Resend
 if (emailProvider === 'resend' && process.env.RESEND_API_KEY) {
   emailService = new Resend(process.env.RESEND_API_KEY);
   console.log('✅ Resend email service initialized');
 }
 
-// Initialize Nodemailer (fallback or primary)
 if (emailProvider === 'nodemailer' || !emailService) {
   if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
     emailService = nodemailer.createTransport({

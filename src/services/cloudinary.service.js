@@ -3,7 +3,6 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-// Configure Cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
@@ -24,35 +23,30 @@ const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
  */
 export const uploadToCloudinary = async (fileBuffer, fileName, contentType, userId) => {
   try {
-    // Validate file size
     if (fileBuffer.length > MAX_FILE_SIZE) {
       throw new Error(`File size exceeds maximum limit of ${MAX_FILE_SIZE / 1024 / 1024}MB`);
     }
 
-    // Validate file type
     if (!ALLOWED_TYPES.includes(contentType)) {
       throw new Error(`File type not allowed. Allowed types: PDF, DOC, DOCX`);
     }
 
-    // Validate file extension
     const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
     if (!ALLOWED_EXTENSIONS.includes(fileExtension)) {
       throw new Error(`File extension not allowed. Allowed extensions: ${ALLOWED_EXTENSIONS.join(', ')}`);
     }
 
-    // Generate unique file name
     const timestamp = Date.now();
     const sanitizedFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
     const uniqueFileName = `${timestamp}_${sanitizedFileName}`;
     const folder = `lawzy/users/${userId}/documents`;
 
-    // Upload to Cloudinary
     return new Promise((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
         {
           folder: folder,
-          resource_type: 'raw', // For PDF, DOC files (not images)
-          public_id: uniqueFileName.replace(/\.[^/.]+$/, ''), // Remove extension for public_id
+          resource_type: 'raw',
+          public_id: uniqueFileName.replace(/\.[^/.]+$/, ''),
           use_filename: false,
           unique_filename: true,
         },

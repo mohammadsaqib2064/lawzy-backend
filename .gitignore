@@ -1,30 +1,32 @@
 # Dependencies
 node_modules/
 
-# Environment variables
+# Environment
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+*.local
 
 # Logs
 logs/
 *.log
 npm-debug.log*
 
-# OS files
+# Coverage / caches
+coverage/
+.nyc_output/
+
+# OS / editor
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Build
+# Build / temp
 dist/
 build/
-
-# Temporary files
 *.tmp
 *.temp
+*.zip

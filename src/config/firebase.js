@@ -3,10 +3,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-// Initialize Firebase Admin SDK
 if (!admin.apps.length) {
   try {
-    // Validate required environment variables
     if (!process.env.FIREBASE_PROJECT_ID) {
       throw new Error('FIREBASE_PROJECT_ID is missing in .env file');
     }
@@ -17,16 +15,16 @@ if (!admin.apps.length) {
       throw new Error('FIREBASE_CLIENT_EMAIL is missing in .env file');
     }
 
-    // Fix private key format - handle both escaped and unescaped newlines
+    // dotenv stores PEM newlines as the two characters \n
     let privateKey = process.env.FIREBASE_PRIVATE_KEY;
-    
+
     if (!privateKey.includes('-----BEGIN')) {
       console.warn('Private key format might be incorrect');
     }
-    
+
     privateKey = privateKey.replace(/\\n/g, '\n');
     privateKey = privateKey.replace(/^["']|["']$/g, '');
-    
+
     if (!privateKey.includes('\n')) {
       console.warn('Private key might need newline characters');
     }

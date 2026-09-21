@@ -1,6 +1,5 @@
 import { getEmailService, getEmailFrom } from '../config/mailer.js';
 
-// Add this constant at the top after imports
 const FEEDBACK_EMAIL = process.env.FEEDBACK_EMAIL || 'lawzy.team@gmail.com';
 
 // Basic HTML escaping for user-provided content (prevents broken layouts / injection)

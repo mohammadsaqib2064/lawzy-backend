@@ -1,5 +1,3 @@
-// Firebase Storage code removed - Now using Cloudinary
-// import { storage } from '../config/firebase.js';
 import { db } from '../config/firebase.js';
 import dotenv from 'dotenv';
 import * as cloudinaryService from './cloudinary.service.js';

@@ -34,7 +34,7 @@ console.log('\n');
 if (!allPassed) {
   console.log('❌ Setup incomplete! Please check:');
   console.log('1. Create backend/.env file');
-  console.log('2. Add all required variables (see backend/ENV_SETUP.md)');
+  console.log('2. Add all required variables (see README.md)');
   console.log('3. Get Firebase Admin SDK credentials from Firebase Console');
   process.exit(1);
 } else {
